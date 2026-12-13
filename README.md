@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="#screenshots">Screenshots</a> ·
   <a href="#build-and-install">Build and install</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="LICENSE">MIT license</a>
@@ -17,6 +18,16 @@
   <img alt="Android 8.0 and above" src="https://img.shields.io/badge/Android-8.0%2B-39eaf6?style=flat-square&amp;labelColor=121937">
   <img alt="Java" src="https://img.shields.io/badge/language-Java-39eaf6?style=flat-square&amp;labelColor=121937">
 </p>
+
+## Screenshots
+
+<p align="center">
+  <a href="docs/images/discover.png"><img src="docs/images/discover.png" width="31%" alt="Discover with the offline anime selection"></a>&nbsp;
+  <a href="docs/images/watchlist.png"><img src="docs/images/watchlist.png" width="31%" alt="My list with episode progress bars"></a>&nbsp;
+  <a href="docs/images/progress.png"><img src="docs/images/progress.png" width="31%" alt="Episode counter for a saved series"></a>
+</p>
+
+<p align="center"><sub>Discover &nbsp; · &nbsp; My list &nbsp; · &nbsp; Episode tracking<br>SkyZik 0.3.0 on Android 9 with sample watch history</sub></p>
 
 ## Using SkyZik
 
