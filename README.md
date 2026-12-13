@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.3.1" src="https://img.shields.io/badge/version-0.3.1-39eaf6?style=flat-square&amp;labelColor=121937">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-39eaf6?style=flat-square&amp;labelColor=121937">
   <img alt="Android 8.0 and above" src="https://img.shields.io/badge/Android-8.0%2B-39eaf6?style=flat-square&amp;labelColor=121937">
   <img alt="Java" src="https://img.shields.io/badge/language-Java-39eaf6?style=flat-square&amp;labelColor=121937">
 </p>
@@ -36,6 +36,27 @@
 - **Remove a series.** Choose **Remove**, then confirm to delete its saved count or select **Keep** to retain it.
 - **Add your own titles.** Choose **Add a title manually** in My list. This works without a connection.
 - **Play a local file.** Tap **Open video** to select a video on your device. Playback uses Android’s built-in codecs. Update your episode count manually after watching.
+
+## AniList
+
+Open **My list → AniList** to enter a username and open its anime list in your browser. **Forget name** removes the saved shortcut. Use **Find on AniList** in a series dialog to search by title.
+
+**Import anime JSON** reads a local AniList GraphQL response up to 4 MiB. The expected query shape is shown below. Save the response as JSON, select it in SkyZik and confirm the merge. This is a one-time import. SkyZik does not authenticate or send progress back to AniList.
+
+```graphql
+query AnimeList($user: String!) {
+  MediaListCollection(userName: $user, type: ANIME) {
+    lists {
+      entries {
+        progress
+        media { id idMal type isAdult episodes title { english romaji } }
+      }
+    }
+  }
+}
+```
+
+Only entries with type ANIME, a usable title, ID and progress are imported. Adult-flagged entries are skipped. SkyZik matches by MyAnimeList ID when available and otherwise uses the AniList ID. Matching entries keep the higher count. Manual titles remain separate. Scores and list categories are not imported.
 
 ## Build and install
 
@@ -72,6 +93,8 @@ The standalone script generates a local test key in `~/.android/skyzik-debug.key
 ## Privacy
 
 SkyZik stores your list and episode counts on your device. There is no account or cloud backup. Clearing app data or uninstalling removes your list.
+
+Opening AniList links shares the selected username or title with AniList through your browser. Imported files stay on your device.
 
 Online catalogue searches send your query to [Jikan](https://jikan.moe/). Cover images load from MyAnimeList. Video playback uses files you select on your device.
 

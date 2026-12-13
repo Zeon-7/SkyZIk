@@ -102,10 +102,11 @@ public class MainActivity extends Activity {
         String q=query.getText().toString().trim();
         list.addView(label(mine?"My list":q.isEmpty()?"Popular anime":"Search results",22,TEXT));
         if(mine){
+            list.addView(button("AniList  ↗  •  List and import",v->aniList()));
             for(String key:new TreeSet<>(prefs.getAll().keySet())){
                 if(key.startsWith("show:"))try{card(new JSONObject(prefs.getString(key,"")));}catch(JSONException ignored){}
             }
-            if(list.getChildCount()==1)list.addView(label("Your list is empty. Search for a series or add a title below.",16,DIM));
+            if(list.getChildCount()==2)list.addView(label("Your list is empty. Search for a series or add a title below.",16,DIM));
             list.addView(button("+  Add a title manually",v->manual()));return;
         }
         TextView status=label("Loading catalogue…",15,DIM);list.addView(status);
@@ -277,6 +278,9 @@ public class MainActivity extends Activity {
         expand(controls,value);
         controls.addView(button("+",v->{if(done[0]<Integer.MAX_VALUE && (total<=0||done[0]<total))done[0]++;update.run();}));
         body.addView(controls);
+        body.addView(button("Find on AniList  ↗",v ->
+            openAniList(Uri.parse("https://anilist.co/search/anime").buildUpon()
+                .appendQueryParameter("search", title(o)).build())));
         AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle(title(o)).setView(body)
         .setNegativeButton("Cancel",null).setPositiveButton(prefs.contains(id)?"Save":"Add to list",(d,i)->{
             prefs.edit().putString(id,o.toString()).putInt(count,done[0]).apply();load(true);
@@ -293,6 +297,99 @@ public class MainActivity extends Activity {
         });
         b.show();
     }
+    void openAniList(Uri link){
+        try { startActivity(new Intent(Intent.ACTION_VIEW, link)); }
+        catch(ActivityNotFoundException e){ message("No browser available"); }
+    }
+
+    void aniList(){
+        LinearLayout panel=group(true);
+        panel.setPadding(dp(20),dp(8),dp(20),dp(8));
+        EditText name=new EditText(this);
+        name.setHint("AniList username");
+        name.setSingleLine();
+        name.setText(prefs.getString("aniUser",""));
+        panel.addView(name);
+        panel.addView(button("Open anime list  ↗",v->{
+            String user=name.getText().toString().trim();
+            if(!user.matches("[A-Za-z0-9_-]{1,64}")){
+                name.setError("Enter a username, not a URL");return;
+            }
+            prefs.edit().putString("aniUser",user).apply();
+            openAniList(Uri.parse("https://anilist.co/user/").buildUpon()
+                .appendPath(user).appendPath("animelist").build());
+        }));
+        panel.addView(label("This shortcut remembers your username on this device. Import a MediaListCollection JSON file for a one-time copy of episode counts. Changes do not sync.",14,DIM));
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("AniList")
+            .setView(panel).setNegativeButton("Close",null)
+            .setNeutralButton("Forget name",(d,i)->prefs.edit().remove("aniUser").apply()).create();
+        panel.addView(button("Import anime JSON",v->{
+            dialog.dismiss();
+            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),6); }
+            catch(ActivityNotFoundException e){message("No file picker available");}
+        }));
+        dialog.show();
+    }
+
+    void readList(Uri file){
+        try(InputStream in=getContentResolver().openInputStream(file)){
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            byte[] buffer=new byte[8192];
+            int n;
+            while((n=in.read(buffer))!=-1){
+                if(bytes.size()+n>4194304)throw new IOException();
+                bytes.write(buffer,0,n);
+            }
+            JSONObject root=new JSONObject(bytes.toString("UTF-8"));
+            if(root.has("data"))root=root.getJSONObject("data");
+            if(root.has("MediaListCollection"))root=root.getJSONObject("MediaListCollection");
+            JSONArray groups=root.getJSONArray("lists");
+            Map<String,JSONObject> shows=new LinkedHashMap<>();
+            Map<String,Integer> counts=new HashMap<>();
+            for(int i=0;i<groups.length();i++){
+                JSONObject group=groups.optJSONObject(i);
+                JSONArray entries=group==null?null:group.optJSONArray("entries");
+                if(entries==null)continue;
+                for(int j=0;j<entries.length();j++){
+                    JSONObject entry=entries.optJSONObject(j);
+                    JSONObject media=entry==null?null:entry.optJSONObject("media");
+                    if(media==null || !"ANIME".equals(media.optString("type"))
+                        || media.optBoolean("isAdult"))continue;
+                    int mal=media.optInt("idMal"), ani=media.optInt("id");
+                    int progress=entry.optInt("progress",-1);
+                    int total=Math.max(0,media.optInt("episodes"));
+                    JSONObject titles=media.optJSONObject("title");
+                    if(titles==null || (mal<=0 && ani<=0) || progress<0
+                        || (total>0 && progress>total))continue;
+                    String name=titles.isNull("english")?titles.optString("romaji",""):titles.optString("english");
+                    if(name.trim().isEmpty() || name.length()>500)continue;
+                    JSONObject show=new JSONObject().put("mal_id",mal>0?String.valueOf(mal):"ani:"+ani)
+                        .put("title",name).put("episodes",total);
+                    String id=key(show);
+                    shows.put(id,show);
+                    counts.put(id,Math.max(progress,counts.getOrDefault(id,0)));
+                }
+            }
+            runOnUiThread(()->{
+                if(isFinishing() || isDestroyed())return;
+                if(shows.isEmpty()){message("No compatible anime entries found");return;}
+                new AlertDialog.Builder(this).setTitle("Merge "+shows.size()+" anime?")
+                    .setMessage("New titles will be added. For matching IDs, the higher episode count wins. Nothing is sent to AniList.")
+                    .setNegativeButton("Cancel",null).setPositiveButton("Import",(d,i)->{
+                        SharedPreferences.Editor edit=prefs.edit();
+                        for(String id:shows.keySet()){
+                            if(!prefs.contains(id))edit.putString(id,shows.get(id).toString());
+                            edit.putInt("count:"+id,Math.max(counts.get(id),prefs.getInt("count:"+id,0)));
+                        }
+                        edit.apply();load(true);message("Import complete");
+                    }).show();
+            });
+        }catch(Exception | StackOverflowError e){
+            runOnUiThread(()->message("Choose a MediaListCollection JSON file up to 4 MB"));
+        }
+    }
+
     void pick(){
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*");
         try{startActivityForResult(intent,5);}catch(ActivityNotFoundException e){message("No file picker available");}
@@ -300,6 +397,11 @@ public class MainActivity extends Activity {
     void message(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     @Override protected void onActivityResult(int code,int result,Intent data){
         super.onActivityResult(code,result,data);
+        if(code==6 && result==RESULT_OK && data!=null && data.getData()!=null){
+            Uri file=data.getData();
+            if("content".equals(file.getScheme()))pool.execute(()->readList(file));
+            return;
+        }
         if(code!=5||result!=RESULT_OK||data==null||data.getData()==null)return;
         startActivity(new Intent(this,Player.class).setData(data.getData()).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
     }
