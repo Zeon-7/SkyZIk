@@ -227,6 +227,37 @@ public class MainActivity extends Activity {
             }catch(JSONException ignored){}
         }).show();
     }
+    void editCount(int[] done, int total, Runnable update){
+        EditText input = new EditText(this);
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        input.setText(String.valueOf(done[0]));
+        input.setSelectAllOnFocus(true);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle("Episodes watched")
+            .setMessage(total > 0 ? "Enter 0 to " + total : "Enter a whole number starting at 0")
+            .setView(input)
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Apply", null).create();
+        dialog.show();
+        input.requestFocus();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            int next;
+            try {
+                next = Integer.parseInt(input.getText().toString().trim());
+            } catch (NumberFormatException invalid) {
+                input.setError("Enter a valid whole number");
+                return;
+            }
+            if (next < 0 || (total > 0 && next > total)) {
+                input.setError(total > 0 ? "Enter 0 to " + total : "Enter 0 or more");
+                return;
+            }
+            done[0] = next;
+            update.run();
+            dialog.dismiss();
+        });
+    }
+
     void details(JSONObject o){
         String id=key(o),count="count:"+id;
         int total=o.optInt("episodes");
@@ -238,18 +269,27 @@ public class MainActivity extends Activity {
         LinearLayout controls=group(false);
         int[] done={prefs.getInt(count,0)};
         TextView value=label("",16,TEXT);value.setGravity(Gravity.CENTER);
-        Runnable update=()->value.setText(done[0]+(total>0?" / "+total:"")+" watched");
+        Runnable update=()->value.setText(done[0]+(total>0?" / "+total:"")+" watched\nTap to edit");
+        value.setOnClickListener(v -> editCount(done, total, update));
+        value.setFocusable(true);
         update.run();
         controls.addView(button("−",v->{if(done[0]>0)done[0]--;update.run();}));
         expand(controls,value);
-        controls.addView(button("+",v->{if(total<=0||done[0]<total)done[0]++;update.run();}));
+        controls.addView(button("+",v->{if(done[0]<Integer.MAX_VALUE && (total<=0||done[0]<total))done[0]++;update.run();}));
         body.addView(controls);
         AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle(title(o)).setView(body)
         .setNegativeButton("Cancel",null).setPositiveButton(prefs.contains(id)?"Save":"Add to list",(d,i)->{
             prefs.edit().putString(id,o.toString()).putInt(count,done[0]).apply();load(true);
         });
         if(prefs.contains(id))b.setNeutralButton("Remove",(d,i)->{
-            prefs.edit().remove(id).remove(count).apply();load(true);
+            new AlertDialog.Builder(this)
+                .setTitle("Remove from My list?")
+                .setMessage("This will delete your saved progress for " + title(o) + ".")
+                .setNegativeButton("Keep", null)
+                .setPositiveButton("Remove", (confirm, which) -> {
+                    prefs.edit().remove(id).remove(count).apply();
+                    load(true);
+                }).show();
         });
         b.show();
     }

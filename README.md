@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-39eaf6?style=flat-square&amp;labelColor=121937">
+  <img alt="Version 0.3.1" src="https://img.shields.io/badge/version-0.3.1-39eaf6?style=flat-square&amp;labelColor=121937">
   <img alt="Android 8.0 and above" src="https://img.shields.io/badge/Android-8.0%2B-39eaf6?style=flat-square&amp;labelColor=121937">
   <img alt="Java" src="https://img.shields.io/badge/language-Java-39eaf6?style=flat-square&amp;labelColor=121937">
 </p>
@@ -32,7 +32,8 @@
 ## Using SkyZik
 
 - **Find a show.** Search by title or browse popular anime in Discover. Offline, you can browse a saved catalogue or a small starter selection.
-- **Track your episodes.** Tap a series, set your watched count, and choose **Add to list**. To update it later, open **My list**, adjust the count, and tap **Save**.
+- **Track your episodes.** Tap a series, set your watched count, and choose **Add to list**. To update it later, open **My list**, tap the count to enter an episode number or use the + and − buttons, and tap **Save**.
+- **Remove a series.** Choose **Remove**, then confirm to delete its saved count or select **Keep** to retain it.
 - **Add your own titles.** Choose **Add a title manually** in My list. This works without a connection.
 - **Play a local file.** Tap **Open video** to select a video on your device. Playback uses Android’s built-in codecs. Update your episode count manually after watching.
 
