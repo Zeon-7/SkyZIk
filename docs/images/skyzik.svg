@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-labelledby="title">
+  <title id="title">SkyZik — Anime tracker for Android</title>
+  <defs>
+    <linearGradient id="wing" x1="0" y1=".6" x2=".86" y2=".3">
+      <stop stop-color="#008cff"/><stop offset="1" stop-color="#00fef5"/>
+    </linearGradient>
+    <linearGradient id="zig" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#0045d0"/><stop offset=".67" stop-color="#00f3fa"/><stop offset="1" stop-color="#0074ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="1" y2=".45">
+      <stop stop-color="#01041b"/><stop offset=".55" stop-color="#121937"/><stop offset="1" stop-color="#21356a"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#5cecff" stop-opacity=".64"/><stop offset=".52" stop-color="#538fff" stop-opacity=".26"/><stop offset="1" stop-color="#6772ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".5" y2="1">
+      <stop stop-color="#eaffff"/><stop offset=".65" stop-color="#65ecff"/><stop offset="1" stop-color="#959aff"/>
+    </linearGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#7ff4ff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="310" rx="24"/></clipPath>
+    <path id="spark" d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="#ecffff"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1200V310H0Z"/>
+    <circle cx="936" cy="174" r="365" fill="url(#halo)"/>
+    <g fill="#cff8ff">
+      <circle cx="724" cy="54" r="2"/><circle cx="1115" cy="132" r="1.7"/><circle cx="590" cy="138" r="1.7"/><circle cx="1045" cy="37" r="1.4"/>
+      <circle cx="803" cy="114" r="1.4"/><circle cx="1144" cy="68" r="1"/><circle cx="877" cy="42" r="1.5"/><circle cx="474" cy="46" r="1.4"/>
+      <circle cx="631" cy="209" r="1"/><circle cx="96" cy="52" r="1.5"/><circle cx="1090" cy="102" r="1.2"/>
+    </g>
+    <use href="#spark" x="663" y="105"/><use href="#spark" x="1073" y="65"/>
+    <path d="M500 78L658 104L660 106Z M1002 15L1071 64L1072 66Z" fill="url(#tail)"/>
+    <circle cx="935" cy="167" r="99" fill="url(#moon)"/>
+    <g transform="rotate(-14 935 167)" fill="none" stroke="#d2fdff">
+      <ellipse cx="935" cy="167" rx="235" ry="41" opacity=".5" stroke-width="1.5"/>
+      <ellipse cx="935" cy="167" rx="255" ry="48" opacity=".25"/>
+      <circle cx="707" cy="157" r="4" fill="white"/>
+    </g>
+    <path fill="#474c93" d="M510 310L674 208L729 238L810 167L859 207L898 176L976 231L1072 151L1138 188L1200 117V310Z"/>
+    <path fill="#272e61" d="M390 310L613 248L672 260L792 213L847 230L944 164L1015 209L1088 185L1200 242V310Z"/>
+    <path fill="#111a39" d="M0 290L219 273L440 287L647 263L721 233L805 265L935 219L990 238L1140 176L1200 192V310H0Z"/>
+    <path fill="#01041b" d="M0 298L266 284L498 302L746 266L878 287L1036 238L1104 250L1200 210V310H0Z"/>
+    <g transform="translate(26 63) scale(.162)">
+      <path fill="url(#zig)" d="M411,417C481,426 671,424 808,427L623,608H856L761,664L456,661L652,481H517L433,567Q303,512 411,417Z"/>
+      <path fill="url(#wing)" d="M433,567C219,499 284,228 633,216C821,210 992,189 1042,149C1008,254 939,277 745,304C862,304 937,288 968,267C931,345 883,370 810,370C606,370 491,352 410,422C349,475 358,540 433,567Z"/>
+      <path fill="url(#wing)" d="M802,491C961,546 984,689 882,766C770,848 612,842 457,838C344,838 270,851 228,873C266,783 325,759 479,745C389,741 326,743 277,775C314,706 354,674 423,676C570,679 740,719 827,615C859,577 854,530 802,491Z"/>
+    </g>
+    <g font-family="Arial, sans-serif">
+      <text x="210" y="161" fill="#f7fcff" font-size="90" font-weight="700" letter-spacing="-4">Sky<tspan fill="#63edf7">Zik</tspan></text>
+      <text x="215" y="206" fill="#d4dff8" font-size="24">Anime tracker for Android</text>
+    </g>
+  </g>
+</svg>

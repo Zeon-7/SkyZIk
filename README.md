@@ -1,30 +1,77 @@
-# SkyZik
+<p align="center">
+  <img src="docs/images/skyzik.svg" width="100%" alt="SkyZik — Anime tracker for Android">
+</p>
 
-Keep track of your anime on Android 8.0 and up. Find a series, save it to **My list**, and see how many episodes you have left at a glance.
+<p align="center">
+  <strong>Find a series, save your place, and pick up at the next episode.</strong>
+</p>
 
-## Getting started
+<p align="center">
+  <a href="#build-and-install">Build and install</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
 
-- **Discover** shows popular series. Search by title and tap a result for details.
-- **My list** stores progress on your device. Tap a title, adjust the episode count, then save. You can add titles by hand while offline.
-- **Open video** plays a file you select on your device. Episode tracking is manual.
+<p align="center">
+  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-39eaf6?style=flat-square&amp;labelColor=121937">
+  <img alt="Android 8.0 and above" src="https://img.shields.io/badge/Android-8.0%2B-39eaf6?style=flat-square&amp;labelColor=121937">
+  <img alt="Java" src="https://img.shields.io/badge/language-Java-39eaf6?style=flat-square&amp;labelColor=121937">
+</p>
 
-## Data and privacy
+## Using SkyZik
 
-SkyZik works without an account. Online searches send your query to Jikan. Cover images come from MyAnimeList. Your watchlist stays on the device, so uninstalling the app clears it.
+- **Find a show.** Search by title or browse popular anime in Discover. Offline, you can browse a saved catalogue or a small starter selection.
+- **Track your episodes.** Tap a series, set your watched count, and choose **Add to list**. To update it later, open **My list**, adjust the count, and tap **Save**.
+- **Add your own titles.** Choose **Add a title manually** in My list. This works without a connection.
+- **Play a local file.** Tap **Open video** to select a video on your device. Playback uses Android’s built-in codecs. Update your episode count manually after watching.
 
-## Build
+## Build and install
 
-Open this folder in Android Studio with Gradle 8.9 and JDK 17. Install Android SDK Platform 34 and Build Tools 34.0.0. Run the app module, or use an installed Gradle with `gradle :app:assembleDebug`.
+[Download the source ZIP](https://github.com/Zeon-7/SkyZIk/archive/refs/heads/main.zip) or clone the repository.
 
-The standalone Linux build used for the test APK needs JDK 17 or 21, zip and the same SDK packages. Export ANDROID_HOME pointing at the SDK and run `bash build.sh`. Output is build/local/SkyZik.apk. The script creates a local test key under ~/.android on first use. Keep keys private. A differently signed build requires uninstalling the previous build, which clears local data. For distribution use your own permanent signing key.
+```sh
+git clone https://github.com/Zeon-7/SkyZIk.git
+cd SkyZIk
+```
 
-## Edit
+Open the project in Android Studio. Use JDK 17, Gradle 8.9, Android SDK Platform 34 and Build Tools 34.0.0. Select a device running Android 8.0 or later and run the **app** module.
 
-- app/src/main/java/app/skyzik/MainActivity.java contains catalogue, list, progress and styling.
-- app/src/main/java/app/skyzik/Player.java plays user-selected media.
-- app/src/main/res/drawable/logo.xml contains the launcher artwork.
-- app/src/main/AndroidManifest.xml defines the app label and permission.
+<details>
+<summary>Build from the command line</summary>
 
-## Smoke test
+With Gradle 8.9 on your path and the Android SDK configured, run the following commands from the repository root.
 
-Open My list with airplane mode on, add a title, increment progress, save and reopen. Check the count persists. Remove the title. Connect to the internet and search for a series. Open a compatible MP4, pause, rotate and return to the list.
+```sh
+gradle :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+On Linux you can also use the [standalone build script](build.sh) with JDK 17 or 21, zip and the SDK packages listed above. Set `ANDROID_HOME` to your SDK directory.
+
+```sh
+bash build.sh
+adb install -r build/local/SkyZik.apk
+```
+
+The standalone script generates a local test key in `~/.android/skyzik-debug.keystore`. Keep using the same signing key for updates. Switching keys can require uninstalling the app, which deletes saved progress. Keep signing keys out of Git.
+
+</details>
+
+## Privacy
+
+SkyZik stores your list and episode counts on your device. There is no account or cloud backup. Clearing app data or uninstalling removes your list.
+
+Online catalogue searches send your query to [Jikan](https://jikan.moe/). Cover images load from MyAnimeList. Video playback uses files you select on your device.
+
+## Development
+
+| Area | Source |
+| --- | --- |
+| Catalogue, watchlist and episode controls | [MainActivity.java](app/src/main/java/app/skyzik/MainActivity.java) |
+| Local playback | [Player.java](app/src/main/java/app/skyzik/Player.java) |
+| App icon | [logo.xml](app/src/main/res/drawable/logo.xml) |
+| Android configuration | [AndroidManifest.xml](app/src/main/AndroidManifest.xml) · [build.gradle](app/build.gradle) |
+
+For a bug report, [open an issue](https://github.com/Zeon-7/SkyZIk/issues/new) with your Android version, steps to reproduce, and what you expected to happen.
+
+Released under the [MIT license](LICENSE).
