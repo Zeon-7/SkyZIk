@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public class MainActivity extends Activity {
-    static final int BG=0xff0b1020, CARD=0xff181f35, AQUA=0xff71e7e9, TEXT=0xfff5f6ff, DIM=0xffacb7d4;
+    static final int BG=0xff0b1020, CARD=0xff181f35, AQUA=0xff63edf7, TEXT=0xfff5f6ff, DIM=0xffacb7d4;
     final ExecutorService pool=Executors.newFixedThreadPool(4);
     final LruCache<String,Bitmap> covers=new LruCache<>(32);
     SharedPreferences prefs;
@@ -57,7 +57,14 @@ public class MainActivity extends Activity {
         LinearLayout root=group(true);root.setBackgroundColor(BG);
         root.setPadding(dp(18),dp(14),dp(18),0);
         LinearLayout header=group(false);
-        expand(header,label("SkyZik",30,AQUA));
+        ImageView mark=new ImageView(this);
+        mark.setImageResource(R.drawable.logo);
+        header.addView(mark,dp(40),dp(40));
+        TextView brand=label("SkyZik",26,TEXT);
+        brand.setPadding(dp(7),0,0,0);
+        brand.setAutoSizeTextTypeUniformWithConfiguration(14,26,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        brand.setSingleLine(true);
+        expand(header,brand);
         header.addView(button("▶  Open video",v->pick()));
         root.addView(header);
         LinearLayout search=group(false);search.setBackground(box(CARD,16));
@@ -165,7 +172,19 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(10);
         list.addView(row,lp);
         ImageView image=new ImageView(this);image.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        image.setImageResource(R.drawable.logo);row.addView(image,dp(78),dp(110));
+        FrameLayout poster=new FrameLayout(this);
+        int[] colors={0xff493e9c,0xff176887,0xff803e77,0xff384e99,0xff25695f};
+        int shade=colors[Math.floorMod(id.hashCode(),colors.length)];
+        GradientDrawable sky=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{shade,0xff10142e});
+        sky.setCornerRadius(dp(11));
+        poster.setBackground(sky);
+        poster.setClipToOutline(true);
+        String name=title(o).trim();
+        TextView initial=label(name.isEmpty()?"✦":name.substring(0,name.offsetByCodePoints(0,1)).toUpperCase(Locale.ROOT),36,TEXT);
+        initial.setGravity(Gravity.CENTER);
+        poster.addView(initial,-1,-1);
+        poster.addView(image,-1,-1);
+        row.addView(poster,dp(78),dp(110));
         try{
             String url=o.getJSONObject("images").getJSONObject("jpg").getString("image_url");
             if(url.startsWith("https://cdn.myanimelist.net/"))cover(image,url,generation);
@@ -176,6 +195,13 @@ public class MainActivity extends Activity {
         info.addView(label((o.isNull("score")?"":"★ "+o.optString("score")+"    ")+(total>0?total+" episodes":"Episode count unknown"),13,DIM));
         int done=prefs.getInt("count:"+id,0);
         info.addView(label(prefs.contains(id)?(total>0&&done>=total?"Completed":done+" watched   •   In my list"):"+  Add to my list",14,AQUA));
+        if(prefs.contains(id)&&total>0){
+            ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+            progress.setMax(total);
+            progress.setProgress(done);
+            progress.setProgressTintList(android.content.res.ColorStateList.valueOf(AQUA));
+            info.addView(progress,-1,dp(8));
+        }
         expand(row,info);row.setOnClickListener(v->details(o));
     }
     void cover(ImageView image,String url,int token){

@@ -1,10 +1,16 @@
 # SkyZik
 
-Independent Android 8+ anime tracker and local video player. The supplied Tsuzuku release archives contained documentation and screenshots, so this project implements a subset of the described features from scratch. No Tsuzuku code, services, artwork or credentials are bundled.
+Keep track of your anime on Android 8.0 and up. Find a series, save it to **My list**, and see how many episodes you have left at a glance.
 
-## Use
+## Getting started
 
-Discover loads popular anime from Jikan. Search sends your keywords to api.jikan.moe. Poster images load from cdn.myanimelist.net. Tap a series to save it or update the number watched. My list works offline and accepts manual titles. Open video uses the Android file picker and device codecs. Tracking is manual. There is no streaming provider, download service, social backend or account sync.
+- **Discover** shows popular series. Search by title and tap a result for details.
+- **My list** stores progress on your device. Tap a title, adjust the episode count, then save. You can add titles by hand while offline.
+- **Open video** plays a file you select on your device. Episode tracking is manual.
+
+## Data and privacy
+
+SkyZik works without an account. Online searches send your query to Jikan. Cover images come from MyAnimeList. Your watchlist stays on the device, so uninstalling the app clears it.
 
 ## Build
 
