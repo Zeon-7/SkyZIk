@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public class MainActivity extends Activity {
-    static final int BG=0xff0b1020, CARD=0xff181f35, AQUA=0xff63edf7, TEXT=0xfff5f6ff, DIM=0xffacb7d4;
+    static final int BG=0xff01041b, CARD=0xff181f35, AQUA=0xff39eaf6, TEXT=0xfff5f6ff, DIM=0xffacb7d4;
     final ExecutorService pool=Executors.newFixedThreadPool(4);
     final LruCache<String,Bitmap> covers=new LruCache<>(32);
     SharedPreferences prefs;
