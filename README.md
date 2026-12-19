@@ -3,23 +3,58 @@
 </p>
 
 <p align="center">
-  <strong>Find a series, save your place, and pick up at the next episode.</strong>
+  <strong>Find a series, track your episodes, and see what to watch next.</strong>
 </p>
 
 <p align="center">
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#build-and-install">Build and install</a> ·
-  <a href="#privacy">Privacy</a> ·
+  <a href="https://github.com/Zeon-7/SkyZIk/tree/rust/android-redesign/rust">Rust preview</a> ·
+  <a href="#posters-and-backdrops">TMDB artwork</a> ·
+  <a href="#java-app">Java app</a> ·
+  <a href="#build-and-install">Install Java 0.4.0</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
 
+## New in the Rust preview
+
 <p align="center">
-  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-39eaf6?style=flat-square&amp;labelColor=121937">
-  <img alt="Android 8.0 and above" src="https://img.shields.io/badge/Android-8.0%2B-39eaf6?style=flat-square&amp;labelColor=121937">
-  <img alt="Java" src="https://img.shields.io/badge/language-Java-39eaf6?style=flat-square&amp;labelColor=121937">
+  <a href="docs/images/rust-home.png"><img src="docs/images/rust-home.png" width="31%" alt="Home with a featured series, quick add and horizontal poster rows"></a>&nbsp;
+  <a href="docs/images/rust-progress.png"><img src="docs/images/rust-progress.png" width="31%" alt="Continue watching with progress bars and next episode numbers"></a>&nbsp;
+  <a href="docs/images/rust-list.png"><img src="docs/images/rust-list.png" width="31%" alt="My list with six saved series and 70 episodes watched"></a>
 </p>
 
-## Screenshots
+<p align="center"><strong>Home &nbsp; · &nbsp; Continue watching &nbsp; · &nbsp; My list</strong><br>
+<sub>Desktop renders of the Rust interface at phone width, using bundled illustrations and sample progress.</sub></p>
+
+Browse featured anime on **Home**, swipe through poster rows, or filter the nine offline titles by **Genres**. Tap **+ My list** to save a series. Open **Details** to update your episode count with the slider or step buttons.
+
+**Continue watching** shows the next episode for each series you’ve started. Finished shows stay in **My list**, where you can see your total episodes watched.
+
+### Try the preview
+
+The [Rust Android project](https://github.com/Zeon-7/SkyZIk/tree/rust/android-redesign/rust) lives on the `rust/android-redesign` branch. Its separate app ID, `app.skyzik.preview`, keeps the Java app’s saved progress intact. The two apps do not share watch history.
+
+```sh
+git clone --branch rust/android-redesign https://github.com/Zeon-7/SkyZIk.git
+cd SkyZIk/rust
+rustup target add aarch64-linux-android
+cargo test --locked --lib --example import_tmdb
+cargo check --locked --target aarch64-linux-android
+```
+
+The Rust tests and ARM64 Android check passed. [Debug APK instructions](https://github.com/Zeon-7/SkyZIk/tree/rust/android-redesign/rust#build-a-debug-apk) are available for Android 8 and later. APK packaging and on-device testing remain unverified. For live catalogue search, local video playback or AniList import, use the [Java app](#java-app).
+
+### Posters and backdrops
+
+The preview works offline with bundled AI-generated illustrations. The optional [TMDB importer](https://github.com/Zeon-7/SkyZIk/tree/rust/android-redesign/rust#optional-tmdb-posters-and-backdrops) downloads portrait posters for browsing and wide backdrops for featured titles, episode details and Continue watching. Missing images fall back to the bundled artwork.
+
+Run the importer **before building** with `TMDB_READ_TOKEN` set privately on the build machine. The token stays out of the APK. The importer has been tested with simulated responses. Live downloads still need verification.
+
+## Java app
+
+[SkyZik 0.4.0 on main](https://github.com/Zeon-7/SkyZIk/tree/main) supports Android 8 and later. The following instructions apply to the Java app.
+
+<details>
+<summary>View earlier Android screenshots</summary>
 
 <p align="center">
   <a href="docs/images/discover.png"><img src="docs/images/discover.png" width="31%" alt="Discover with the offline anime selection"></a>&nbsp;
@@ -28,6 +63,8 @@
 </p>
 
 <p align="center"><sub>Discover &nbsp; · &nbsp; My list &nbsp; · &nbsp; Episode tracking<br>SkyZik 0.3.0 on Android 9 with sample watch history</sub></p>
+
+</details>
 
 ## Using SkyZik
 
@@ -98,7 +135,7 @@ Opening AniList links shares the selected username or title with AniList through
 
 Online catalogue searches send your query to [Jikan](https://jikan.moe/). Cover images load from MyAnimeList. Video playback uses files you select on your device.
 
-## Development
+## Java development
 
 | Area | Source |
 | --- | --- |
