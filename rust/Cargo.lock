@@ -1834,6 +1834,7 @@ dependencies = [
  "ndk-context",
  "serde_json",
  "time",
+ "webbrowser",
 ]
 
 [[package]]

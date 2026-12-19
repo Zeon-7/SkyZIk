@@ -60,3 +60,9 @@ The guide covers all TVmaze seasons, while progress stays tied to the original S
 The bundled [episode data](episodes.json) was adapted from [TVmaze](https://www.tvmaze.com/) on 19 December 2026. Its 672 regular episodes are grouped by TVmaze show ID. Each row retains season, episode number, title, original air date and broadcast timestamp. Specials and other metadata are excluded. This dataset and adaptations of it are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), separately from the app code.
 
 Sources include [Frieren](https://api.tvmaze.com/shows/69956/episodes), [Haikyu](https://api.tvmaze.com/shows/5193/episodes), [Attack on Titan](https://api.tvmaze.com/shows/919/episodes), [Spy × Family](https://api.tvmaze.com/shows/59698/episodes), [Death Note](https://api.tvmaze.com/shows/40/episodes), [Fullmetal Alchemist Brotherhood](https://api.tvmaze.com/shows/2071/episodes), [Demon Slayer](https://api.tvmaze.com/shows/41469/episodes), [Naruto](https://api.tvmaze.com/shows/495/episodes) and [Cowboy Bebop](https://api.tvmaze.com/shows/1121/episodes).
+
+## External viewing
+
+Choose **Details → Open AnimePahe in browser** to open the AnimePahe homepage. Search for the title and use the episode number shown in SkyZik. Return to SkyZik to update and save progress manually.
+
+The shortcut sends only the homepage URL to Android. It does not include the title or watch history. The website controls availability and playback. SkyZik does not embed streams or verify individual episode links.

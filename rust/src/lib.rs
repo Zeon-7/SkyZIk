@@ -74,6 +74,7 @@ const SHOWS: &[Show] = &[
 #[derive(Default)]
 pub struct SkyZik {
     guide: guide::Guide,
+    browser_failed: bool,
     path: Option<PathBuf>,
     saved: BTreeMap<u32, u16>,
     library: bool,
@@ -131,6 +132,7 @@ impl SkyZik {
     }
     fn close(&mut self) {
         self.guide.active = false;
+        self.browser_failed = false;
         self.editor = None;
         self.confirm = false;
         self.error = false;
@@ -539,6 +541,16 @@ impl SkyZik {
             }
             return;
         }
+        ui.colored_label(DIM, watch_hint(n, show.total));
+        if action(ui, "Open AnimePahe in browser", false) {
+            self.browser_failed = !open_provider(ui.ctx());
+        }
+        if self.browser_failed {
+            ui.colored_label(
+                Color32::LIGHT_RED,
+                "Could not open the browser. Visit animepahe.pw manually.",
+            );
+        }
         ui.add_space(6.);
         ui.colored_label(MINT, "EPISODES WATCHED");
         ui.columns(3, |c| {
@@ -576,6 +588,30 @@ impl SkyZik {
         if exists && action(ui, "Remove", false) {
             self.confirm = true;
         }
+    }
+}
+const PROVIDER_HOME: &str = "https://animepahe.pw/";
+
+fn watch_hint(watched: u16, total: u16) -> String {
+    if watched >= total {
+        "Completed · Search the site to rewatch".into()
+    } else {
+        format!(
+            "Next: Episode {} · Search by title on the site",
+            watched + 1
+        )
+    }
+}
+
+fn open_provider(_ctx: &Context) -> bool {
+    #[cfg(target_os = "android")]
+    {
+        webbrowser::open(PROVIDER_HOME).is_ok()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        _ctx.open_url(egui::OpenUrl::new_tab(PROVIDER_HOME));
+        true
     }
 }
 fn heading(ui: &mut Ui, title: &str) {
@@ -811,5 +847,52 @@ mod tests {
         assert!(app.genres);
         tap(&mut app, pos2(320., 811.));
         assert!(app.library && !app.genres);
+    }
+
+    #[test]
+    fn browser_shortcut_only_requests_the_homepage() {
+        let ctx = Context::default();
+        let mut app = SkyZik::default();
+        app.saved.insert(SHOWS[0].id, 4);
+        app.open_show(0);
+        let pos = pos2(180., 475.);
+        let mut render = |events| {
+            ctx.run(
+                RawInput {
+                    screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(390., 844.))),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| app.screen(ctx),
+            )
+        };
+        let press = |pressed| {
+            vec![
+                Event::PointerMoved(pos),
+                Event::PointerButton {
+                    pos,
+                    button: PointerButton::Primary,
+                    pressed,
+                    modifiers: Modifiers::NONE,
+                },
+            ]
+        };
+        let _ = render(vec![]);
+        let _ = render(press(true));
+        let out = render(press(false));
+        let urls: Vec<_> = out
+            .platform_output
+            .commands
+            .iter()
+            .filter_map(|cmd| match cmd {
+                egui::OutputCommand::OpenUrl(target) => Some(target.url.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(urls, ["https://animepahe.pw/"]);
+        assert_eq!(app.editor, Some((0, 4)));
+        assert_eq!(app.saved[&SHOWS[0].id], 4);
+        assert!(watch_hint(4, 28).contains("Episode 5"));
+        assert!(watch_hint(28, 28).starts_with("Completed"));
     }
 }
