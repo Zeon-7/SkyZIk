@@ -845,6 +845,8 @@ dependencies = [
  "num-traits",
  "png",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -1743,6 +1745,7 @@ dependencies = [
  "android-activity",
  "eframe",
  "egui",
+ "image",
 ]
 
 [[package]]

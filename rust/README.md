@@ -2,11 +2,11 @@
 
 This standalone Rust app uses egui and Android NativeActivity. The preview package is `app.skyzik.preview`. It stores progress separately from the original app and leaves the original installation intact.
 
-<img src="discover.png" width="320" alt="Discover with genre filters and illustrated mountain cards">
+<img src="discover.png" width="320" alt="Home with featured titles and horizontal poster rows"> <img src="progress.png" width="320" alt="Continue watching with sample episode counts">
 
-The image is a desktop rendering of the mobile UI. Browse nine offline titles, swipe the genre filters, and tap a card to edit progress. Use the slider or step buttons and save. My list shows watched counts and completion. Removing a title requires confirmation.
+These desktop renders show the Rust UI at phone width. Use the arrows to browse featured titles, tap Details to track episodes, or choose + My list to save a show. Swipe across shelves to browse more series. Continue watching shows the next episode for series in progress. Tapping a card opens the episode editor. Genres filters the catalogue and My list shows saved series. Removal requires confirmation.
 
-The landscape art is drawn locally. Live search, remote posters, manual entries, video playback, AniList features and migration from the original app are outside this first preview.
+The nine-title offline preview bundles AI-generated illustrations in covers.jpg. Live search, video playback, AniList features and migration from the original app are outside this preview.
 
 ## Check the code
 
