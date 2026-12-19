@@ -28,3 +28,19 @@ cargo apk build --lib
 ```
 
 The preview targets ARM64 devices on Android 8 or newer. APK packaging and on-device behavior still need verification.
+
+## Optional TMDB posters and backdrops
+
+For a local preview, set TMDB_READ_TOKEN privately in the host environment using a TMDB API Read Access Token from [account settings](https://www.themoviedb.org/settings/api). Run the following from this directory with curl installed.
+
+```sh
+cargo run --locked --example import_tmdb
+cargo test --locked --lib --example import_tmdb
+cargo apk build --lib
+```
+
+The importer downloads artwork for nine TV series into the ignored artwork directory. Run it again before rebuilding to refresh the images. The token is only needed for the import. Do not commit it or put it in the Android package. The TV ID mapping is in series.rs, checked against [Fribb/anime-lists](https://github.com/Fribb/anime-lists).
+
+Poster rows use portrait images. Featured, episode and Continue watching cards use backdrops. Each missing or unreadable image falls back to the bundled illustration. To restore all illustrations, move artwork out of this directory and rebuild.
+
+When TMDB images are present, Home includes credits with the [TMDB logo](https://www.themoviedb.org/about/logos-attribution) and attribution. This product uses the TMDB API but is not endorsed or certified by TMDB. Review [TMDB's terms](https://www.themoviedb.org/api-terms-of-use) and image rights before distribution.

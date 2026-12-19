@@ -1,3 +1,4 @@
+mod art;
 use egui::*;
 use std::{collections::BTreeMap, fs, path::PathBuf};
 
@@ -227,6 +228,7 @@ impl SkyZik {
             }
             self.shelf(ui, "Action & adventure", &[2, 6, 7, 5, 8], false);
             self.shelf(ui, "More to explore", &[3, 1, 4, 8, 0], false);
+            art::credits(ui);
             return;
         }
         heading(ui, if self.library { "My list" } else { "Genres" });
@@ -311,7 +313,7 @@ impl SkyZik {
         let w = ui.available_width();
         let h = (w * 0.94).clamp(296., 408.);
         let (r, tap) = ui.allocate_exact_size(vec2(w, h), Sense::click());
-        cover(ui, i, r);
+        cover(ui, i, r, true);
         let p = ui.painter();
         let mut mesh = Mesh::default();
         for (t, a) in [(0., 0), (0.33, 0), (0.64, 167), (0.86, 248), (1., 255)] {
@@ -468,7 +470,7 @@ impl SkyZik {
         let n = self.saved.get(&show.id).copied();
         let (r, response) = ui.allocate_exact_size(vec2(w, h + 46.), Sense::click());
         let art = Rect::from_min_size(r.min, vec2(w, h));
-        cover(ui, i, art);
+        cover(ui, i, art, wide);
         let p = ui.painter_at(r);
         let mut job = egui::text::LayoutJob::simple_singleline(
             show.title.into(),
@@ -516,7 +518,7 @@ impl SkyZik {
             return;
         }
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 220.), Sense::hover());
-        cover(ui, i, r);
+        cover(ui, i, r, true);
         heading(ui, show.title);
         ui.colored_label(DIM, format!("{}   /   {} episodes", show.genre, show.total));
         if self.confirm {
@@ -644,8 +646,11 @@ fn nav(ui: &mut Ui, i: usize, label: &str, active: bool) -> bool {
 }
 
 // One bundled texture, with a square cell for each catalogue entry.
-fn cover(ui: &Ui, i: usize, r: Rect) {
+fn cover(ui: &Ui, i: usize, r: Rect, wide: bool) {
     if !ui.is_rect_visible(r) {
+        return;
+    }
+    if art::paint(ui, SHOWS[i].id, r, wide).is_some() {
         return;
     }
     let key = Id::new("catalogue-art");
