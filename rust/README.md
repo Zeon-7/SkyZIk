@@ -44,3 +44,19 @@ The importer downloads artwork for nine TV series into the ignored artwork direc
 Poster rows use portrait images. Featured, episode and Continue watching cards use backdrops. Each missing or unreadable image falls back to the bundled illustration. To restore all illustrations, move artwork out of this directory and rebuild.
 
 When TMDB images are present, Home includes credits with the [TMDB logo](https://www.themoviedb.org/about/logos-attribution) and attribution. This product uses the TMDB API but is not endorsed or certified by TMDB. Review [TMDB's terms](https://www.themoviedb.org/api-terms-of-use) and image rights before distribution.
+
+## TVmaze episodes and schedules
+
+Open **Details → Episodes & schedule** on any series. Choose a season or broadcast year to see episode titles and original air dates. When TVmaze lists a future broadcast with an exact time, the guide shows the next one in India Standard Time. This is the original broadcast schedule. Regional streaming availability may differ.
+
+<img src="guide.png" width="300" alt="Offline episode guide with season picker and original air dates">
+
+The desktop preview above shows the offline guide. On Android, **Refresh from TVmaze** requests the selected show's [public episode list](https://www.tvmaze.com/api#show-episode-list) over HTTPS. It sends the TVmaze series ID and no watch history or API token. Updates last for the current session. On failure, the previous guide remains available. TMDB still supplies optional artwork.
+
+The guide covers all TVmaze seasons, while progress stays tied to the original SkyZik entry. For example, Spy × Family tracks the first 12 episodes. Viewing or refreshing additional seasons never changes that count.
+
+### Data attribution
+
+The bundled [episode data](episodes.json) was adapted from [TVmaze](https://www.tvmaze.com/) on 19 December 2026. Its 672 regular episodes are grouped by TVmaze show ID. Each row retains season, episode number, title, original air date and broadcast timestamp. Specials and other metadata are excluded. This dataset and adaptations of it are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), separately from the app code.
+
+Sources include [Frieren](https://api.tvmaze.com/shows/69956/episodes), [Haikyu](https://api.tvmaze.com/shows/5193/episodes), [Attack on Titan](https://api.tvmaze.com/shows/919/episodes), [Spy × Family](https://api.tvmaze.com/shows/59698/episodes), [Death Note](https://api.tvmaze.com/shows/40/episodes), [Fullmetal Alchemist Brotherhood](https://api.tvmaze.com/shows/2071/episodes), [Demon Slayer](https://api.tvmaze.com/shows/41469/episodes), [Naruto](https://api.tvmaze.com/shows/495/episodes) and [Cowboy Bebop](https://api.tvmaze.com/shows/1121/episodes).

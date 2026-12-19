@@ -7,12 +7,19 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+serde_json = "1"
+time = { version = "0.3", features = ["parsing"] }
 egui = "0.31.1"
 image = { version = "0.25", default-features = false, features = ["jpeg","png"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 eframe = { version = "0.31.1", default-features = false, features = ["android-native-activity", "glow"] }
 android-activity = { version = "0.6", features = ["native-activity"] }
+jni = "0.21"
+ndk-context = "0.1"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
 
 [package.metadata.android]
 package = "app.skyzik.preview"
@@ -25,5 +32,3 @@ target_sdk_version = 34
 [package.metadata.android.application]
 label = "SkyZik Preview"
 
-[dev-dependencies]
-serde_json = "1"

@@ -1,4 +1,5 @@
 mod art;
+mod guide;
 use egui::*;
 use std::{collections::BTreeMap, fs, path::PathBuf};
 
@@ -72,6 +73,7 @@ const SHOWS: &[Show] = &[
 
 #[derive(Default)]
 pub struct SkyZik {
+    guide: guide::Guide,
     path: Option<PathBuf>,
     saved: BTreeMap<u32, u16>,
     library: bool,
@@ -128,6 +130,7 @@ impl SkyZik {
         self.close();
     }
     fn close(&mut self) {
+        self.guide.active = false;
         self.editor = None;
         self.confirm = false;
         self.error = false;
@@ -207,6 +210,7 @@ impl SkyZik {
                     self.genres,
                     self.library,
                     self.editor.map(|e| e.0),
+                    self.guide.active,
                     self.genre,
                 ))
                 .show(ui, |ui| {
@@ -512,6 +516,10 @@ impl SkyZik {
         }
     }
     fn details(&mut self, ui: &mut Ui, i: usize, mut n: u16) {
+        if self.guide.active {
+            self.guide.show(ui, &SHOWS[i]);
+            return;
+        }
         let show = &SHOWS[i];
         if action(ui, "Back", false) {
             self.close();
@@ -561,6 +569,9 @@ impl SkyZik {
             true,
         ) {
             self.save(show.id, Some(n));
+        }
+        if self.editor.is_some() && action(ui, "Episodes & schedule", false) {
+            self.guide.open();
         }
         if exists && action(ui, "Remove", false) {
             self.confirm = true;
